@@ -69,6 +69,30 @@ Ambos superan los 90 millones de parámetros y los dos van cuantizados a int8
     recuperación exacta de ~700k diálogos + herramienta matemática exacta.
   - IA_B es 100 % red neuronal: genera con su transformer, sin plantillas.
 
+## Cómo instalar Lonk 1
+
+En **Termux** (celular Android):
+
+```bash
+pkg update
+pkg install git python python-numpy
+git clone --depth 1 https://github.com/juniorguardia83-cloud/Lonk-1
+cd Lonk-1
+python lonk1/interfaz.py
+```
+
+En **computadora** (con Git y Python instalados):
+
+```bash
+git clone --depth 1 https://github.com/juniorguardia83-cloud/Lonk-1
+cd Lonk-1
+pip install numpy
+python lonk1/interfaz.py
+```
+
+La descarga es de unos 200 MB. Para volver a abrirlo: `cd Lonk-1` y
+`python lonk1/interfaz.py`. Para actualizarlo: `git pull`.
+
 ## Uso en cualquier terminal (Termux, bash, zsh, Windows Terminal…)
 
 ```bash
@@ -280,6 +304,14 @@ datasets/  corpus de entrenamiento (v5, v6 y diálogos nuevos)
 
 - Python 3.8+ y NumPy. Sin GPU: todo corre en CPU, incluso en un teléfono.
 - En Termux: `pkg install python && pip install numpy`.
+
+## Comunidad (opcional)
+
+Al iniciar el chat se pregunta si aceptas compartir la conversación. Si
+respondes **si**, se envía sola como Issue **público** de este repositorio para
+entrenar modelos, incluidos nombres y apellidos. Se ocultan correos, enlaces,
+contraseñas escritas como tales y números largos, pero el filtro puede fallar.
+Si respondes **no**, no se guarda ni se envía.
 
 ## Licencia
 
