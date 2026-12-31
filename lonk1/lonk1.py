@@ -12,6 +12,11 @@ La memoria personal de la charla (nombre, edad, lugar, gustos) sobrevive a los c
 import os, re, sys, json, gc, argparse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 # IA_A en modo RAM bajo por defecto, para no pasar el tope (IA_A_RAM=normal lo desactiva)
 os.environ.setdefault('IA_A_RAM', 'bajo')
 MEMORIA_SESION = os.path.join(AQUI, 'memoria_sesion.json')
@@ -153,7 +158,9 @@ def con_contexto(texto):
     sin_y = re.sub(r'^y\s+', '', base, flags=re.I)
     pos = re.search(r'\bsu (\w+)', sin_y, re.I)
     if pos:
-        art = 'la' if pos.group(1).endswith(('a', 'ion', 'ión', 'dad')) else 'el'
+        _p = pos.group(1).lower()
+        _fem = {"capital", "ciudad", "region", "provincia", "poblacion", "superficie", "area", "altura", "longitud", "latitud", "moneda", "religion", "mitologia", "historia", "cultura", "economia", "geografia", "astronomia", "biologia", "quimica", "fisica", "atmosfera", "galaxia", "estrella", "planeta"}
+        art = 'la' if (_p in _fem or _p.endswith(('a', 'ion', 'ión', 'dad'))) else 'el'
         return sin_y[:pos.start()] + f'{art} {pos.group(1)} de {_TEMA}' + sin_y[pos.end():]
     if sin_y != base and re.match(r'(por qu[eé]|c[oó]mo|cu[aá]ndo|d[oó]nde|para qu[eé])\b', sin_y, re.I):
         return f'{sin_y} {_TEMA}'

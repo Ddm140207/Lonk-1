@@ -200,16 +200,21 @@ def cargar():
         if os.path.exists(ruta_d):
             try:
                 if ruta_d.endswith(".gz"):
-                    _abrir_d = gzip.open(ruta_d, "rt", encoding="utf-8")
+                    with gzip.open(ruta_d, "rt", encoding="utf-8") as _abrir_d:
+                        _datos_d = json.load(_abrir_d)
                 else:
-                    _abrir_d = open(ruta_d, encoding="utf-8")
-                for p in json.load(_abrir_d):
-                    clave = " ".join(qtok(p["q"]))
-                    if clave and clave not in dic:
-                        dic[clave] = p["a"] if isinstance(p["a"], list) else [p["a"]]
-                    sin = " ".join(w for w in clave.split() if w not in ART)
-                    if sin and sin != clave and sin not in dic:
-                        dic[sin] = dic[clave]
+                    with open(ruta_d, encoding="utf-8") as _abrir_d:
+                        _datos_d = json.load(_abrir_d)
+                for p in _datos_d:
+                    try:
+                        clave = " ".join(qtok(p["q"]))
+                        if clave and clave not in dic:
+                            dic[clave] = p["a"] if isinstance(p["a"], list) else [p["a"]]
+                        sin = " ".join(w for w in clave.split() if w not in ART)
+                        if sin and sin != clave and sin not in dic:
+                            dic[sin] = dic[clave]
+                    except Exception:
+                        continue
             except Exception:
                 pass
         ruta_x = os.path.join(DIR, "extra_v7.json.gz")
@@ -219,10 +224,15 @@ def cargar():
                 continue
             try:
                 import gzip
-                for p in json.load(gzip.open(ruta_x, "rt", encoding="utf-8")):
-                    clave = p["q"]
-                    if clave and clave not in dic:
-                        dic[clave] = p["a"] if isinstance(p["a"], list) else [p["a"]]
+                with gzip.open(ruta_x, "rt", encoding="utf-8") as _fx:
+                    _datos_x = json.load(_fx)
+                for p in _datos_x:
+                    try:
+                        clave = p["q"]
+                        if clave and clave not in dic:
+                            dic[clave] = p["a"] if isinstance(p["a"], list) else [p["a"]]
+                    except Exception:
+                        continue
             except Exception:
                 pass
         _c["dict"] = dic
@@ -688,7 +698,7 @@ def _limpiar_cola(s):
     MAL = ("de", "del", "la", "el", "los", "las", "un", "una", "a", "en", "y", "o", "con", "por",
            "para", "que", "su", "sus", "al", "como", "es", "fue", "son", "lo", "le", "les", "más")
     palabras = s.split()
-    while len(palabras) > 3 and palabras[-1].lower().strip(" .,;:-") in MAL and not s.endswith("?"):
+    while len(palabras) > 3 and palabras[-1].lower().strip(" .,;:-") in MAL and not " ".join(palabras).rstrip().endswith("?"):
         palabras.pop()
     s = " ".join(palabras).rstrip(" ,;:-")
     if s and s[-1] not in ".!?:¿¡\"'": s += "."

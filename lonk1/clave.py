@@ -1,8 +1,17 @@
 # Clave de envio de la comunidad (solo permiso "Issues" de este repo).
-# Esta codificada para que no se lea a simple vista; NO es un cifrado.
-# Para cambiarla:  python -c "import base64;print(base64.b64encode(input()[::-1].encode()).decode())"
-# (pega el token sin el comienzo "github_pat_")
-import base64
+# SEGURIDAD: el token YA NO se guarda en el repositorio.
+# Se lee de la variable de entorno LONK1_GITHUB_TOKEN o, si existe, de
+# lonk1/clave_local.py (archivo local ignorado por git, nunca se sube).
+#
+# Ejemplo en PowerShell:  $env:LONK1_GITHUB_TOKEN = "github_pat_..."
+# Ejemplo en Termux:      export LONK1_GITHUB_TOKEN="github_pat_..."
+import os
 
-_C = 'clJES2plQ01ISVpYUjJWS3p2YmMyQ0dWcE9CRmhTcGdXUGdydUNwUlUzemd3bldBMUlidlRkTlUxWEJfMFh4bGNWUGlndVF4MEFZQkdMTEMxMQ=='
-TOKEN = base64.b64decode(_C).decode()[::-1]
+TOKEN = os.environ.get('LONK1_GITHUB_TOKEN', '').strip()
+
+try:
+    from clave_local import TOKEN as _TOKEN_LOCAL
+    if not TOKEN:
+        TOKEN = str(_TOKEN_LOCAL).strip()
+except Exception:
+    pass

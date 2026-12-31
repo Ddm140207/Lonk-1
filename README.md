@@ -87,6 +87,10 @@ apellidos. Se intentan ocultar correos, enlaces, contraseñas escritas como
 tales, direcciones y números largos, pero el filtro puede fallar.
 Si respondes **no**, no se guarda ni se envía.
 
+Seguridad: el token de envío **no** está en el repositorio. Se configura con la
+variable de entorno `LONK1_GITHUB_TOKEN` (o en `lonk1/clave_local.py`, que está
+ignorado por git). Sin token, la comunidad queda desactivada por defecto.
+
 ```bash
 python interfaz.py decir "cuanto es 23 mas 45"
 python interfaz.py pruebas

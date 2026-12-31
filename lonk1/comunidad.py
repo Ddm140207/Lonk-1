@@ -65,7 +65,12 @@ FILTROS = (
     (re.compile(r'\b(contraseña|clave|password|pin)\b(\s+[^\n]{0,30}?)?(\s+es\s+|\s*[:=]\s*)\S+', re.I), r'\1 [oculta]'),
     (re.compile(r'\b(calle|avenida|avda|av|jir[oó]n|jr|pasaje|psje|pje|urbanizaci[oó]n|urb|manzana|mz)\b\.?\s'
                 r'[^,;!?\n]{0,50}?\b(\d+|lote\s*\w+)\b', re.I), '[direccion]'),
-    (re.compile(r'(?<!\d)(\+?\d[\s-]?){7,18}\d(?!\d)'), '[numero]'),
+    (re.compile(r'\b(me llamo|mi nombre es|mi apellido es|mis apellidos son)\s+'
+                r'[a-záéíóúñü]{2,30}(?:\s+[a-záéíóúñü]{2,30})?', re.I), r'\1 [nombre]'),
+    (re.compile(r'\b\d{8}[A-Za-z]\b'), '[documento]'),
+    (re.compile(r'\b[XYZxyz]\d{7}[A-Za-z]\b'), '[documento]'),
+    (re.compile(r'\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b'), '[iban]'),
+    (re.compile(r'(?<!\d)(\+?\d[\s-]?){6,18}\d(?!\d)'), '[numero]'),
 )
 
 def limpiar(t):

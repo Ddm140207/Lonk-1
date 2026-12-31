@@ -6,7 +6,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def _git(*args):
     r = subprocess.run(['git', '-C', RAIZ] + list(args), capture_output=True,
-                       text=True, timeout=600)
+                       text=True, encoding='utf-8', errors='replace', timeout=600)
     if r.returncode != 0:
         raise RuntimeError((r.stderr or r.stdout).strip())
     return r.stdout.strip()

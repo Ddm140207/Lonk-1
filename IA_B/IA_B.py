@@ -15,7 +15,7 @@ import json, re, sys, math, random, time, difflib, unicodedata
 from collections import deque
 
 DIR = os.path.dirname(os.path.abspath(__file__))
-DATA = os.environ.get("IA_B_DATA", "/workspace/v5/corpus_v5.json")
+DATA = os.environ.get("IA_B_DATA", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "datasets", "corpus_v5.json"))
 MODELO = os.path.join(DIR, "IA_B_int8.npz")
 if not os.path.exists(MODELO):
     MODELO = os.path.join(DIR, "IA_B.npz")
@@ -537,7 +537,7 @@ def entrenar(epocas=30, lr0=3e-4, bs=32, desde=False, warmup_steps=500):
             np.savez(tmp, **P)
             os.replace(tmp, MODELO)
             json.dump({"vocab": vocab_list, "D": D, "H": H, "F": F, "NE": NE, "ND": ND,
-                       "QE": QE, "AE": AE, "version": 5}, open(META, "w"))
+                       "QE": QE, "AE": AE, "version": 5}, open(META, "w", encoding="utf-8"))
             print("  * mejor modelo guardado", flush=True)
 
     print("listo. params:", f"{nparams(P):,}", "| peso:", os.path.getsize(MODELO) // 1024, "KB", flush=True)
@@ -548,11 +548,12 @@ _cache = {}
 def liberar():
     """Suelta de verdad la memoria del motor (pesos, vocabulario, caches)."""
     _cache.clear()
+    HECHOS.clear()
     import gc as _gc
     _gc.collect()
 def cargar():
     if not _cache:
-        m = json.load(open(META))
+        m = json.load(open(META, encoding="utf-8"))
         if RAM_BAJO and MODELO.endswith("int8.npz"):
             z = np.load(MODELO)
             P = {}
